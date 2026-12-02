@@ -1,0 +1,72 @@
+rules_version = '2';
+
+// Citizenship Test. What a browser may do:
+//
+//   results/{uid}    create once, by the anonymous account with that uid. Never read, changed or deleted.
+//   tallies/states   read by anyone (it holds only counts per state). Changed only in the same
+//                    write that creates a result, and only by adding that one result to its state.
+//
+// So every count in the tally is backed by exactly one result, each anonymous account can add one
+// result, and nobody can lower, reset or rewrite the numbers from a browser. Scoring happens in
+// the browser, so a determined person can still send a made-up score; Firebase limits how many
+// anonymous accounts one address can create per hour, which caps how far that goes.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function resultPath(uid) { return /databases/$(database)/documents/results/$(uid); }
+    function tallyPath() { return /databases/$(database)/documents/tallies/states; }
+
+    function isState(s) {
+      return s in ['AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS',
+                   'KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC',
+                   'ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'];
+    }
+
+    // The tally before this write: {} when the document does not exist yet.
+    function tallyBefore() { return resource == null ? {} : resource.data; }
+
+    // True when the tally after this write equals the tally before it plus the one result r.
+    function addsExactly(r) {
+      let before = tallyBefore();
+      let old = before.get(r.state, {'n': 0, 'c': 0, 'p': 0});
+      let now = request.resource.data[r.state];
+      return request.resource.data.diff(before).affectedKeys().hasOnly([r.state])
+        && now.keys().hasOnly(['n', 'c', 'p'])
+        && now.n == old.n + 1
+        && now.c == old.c + r.correct
+        && now.p == old.p + (r.passed ? 1 : 0);
+    }
+
+    match /results/{uid} {
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['state', 'correct', 'total', 'passed', 'missed', 'at', 'v'])
+        && request.resource.data.keys().hasAll(['state', 'correct', 'total', 'passed', 'missed', 'at'])
+        && isState(request.resource.data.state)
+        && request.resource.data.total == 20
+        && request.resource.data.correct is int
+        && request.resource.data.correct >= 0 && request.resource.data.correct <= 20
+        && request.resource.data.passed == (request.resource.data.correct >= 12)
+        && request.resource.data.missed is list
+        && request.resource.data.missed.size() == 20 - request.resource.data.correct
+        && request.resource.data.at == request.time
+        && (!('v' in request.resource.data) || request.resource.data.v is int)
+        // A result only counts together with its tally update.
+        && getAfter(tallyPath()).data[request.resource.data.state].n
+           == (exists(tallyPath()) ? get(tallyPath()).data.get(request.resource.data.state, {'n': 0}).n : 0) + 1;
+      allow read, update, delete: if false;
+    }
+
+    match /tallies/states {
+      allow get: if true;
+      allow create, update: if request.auth != null
+        && !exists(resultPath(request.auth.uid))
+        && existsAfter(resultPath(request.auth.uid))
+        && addsExactly(getAfter(resultPath(request.auth.uid)).data);
+      allow list, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,849 @@
+{
+ "_about": "Names the test asks for. Kept by hand except senators (scripts/update_senators.py, weekly). See README, 'After an election'. A 'next' entry with a 'from' date (YYYY-MM-DD) takes over by itself on that date.",
+ "checked": "2026-12-02",
+ "national": {
+  "president": {
+   "name": "Donald J. Trump",
+   "accepted": [
+    "Donald J. Trump",
+    "Donald Trump",
+    "Trump"
+   ],
+   "wrong": [
+    "JD Vance",
+    "Mike Johnson",
+    "John Roberts"
+   ],
+   "term": "Next presidential election: November 2028. Next inauguration: January 20, 2029."
+  },
+  "vicePresident": {
+   "name": "JD Vance",
+   "accepted": [
+    "JD Vance",
+    "Vance"
+   ],
+   "wrong": [
+    "Mike Johnson",
+    "John Roberts",
+    "Marco Rubio"
+   ]
+  },
+  "speaker": {
+   "name": "Mike Johnson",
+   "accepted": [
+    "Mike Johnson",
+    "Johnson"
+   ],
+   "wrong": [
+    "John Thune",
+    "JD Vance",
+    "John Roberts"
+   ]
+  },
+  "chiefJustice": {
+   "name": "John Roberts",
+   "accepted": [
+    "John Roberts",
+    "John G. Roberts, Jr.",
+    "Roberts"
+   ],
+   "wrong": [
+    "Clarence Thomas",
+    "Samuel Alito",
+    "Elena Kagan"
+   ]
+  }
+ },
+ "states": {
+  "AL": {
+   "name": "Alabama",
+   "capital": "Montgomery",
+   "notCapital": [
+    "Birmingham",
+    "Huntsville",
+    "Mobile"
+   ],
+   "governor": "Kay Ivey",
+   "governorNext": {
+    "name": "Tommy Tuberville",
+    "from": "2027-01-18"
+   }
+  },
+  "AK": {
+   "name": "Alaska",
+   "capital": "Juneau",
+   "notCapital": [
+    "Anchorage",
+    "Fairbanks",
+    "Sitka"
+   ],
+   "governor": "Mike Dunleavy",
+   "governorNext": {
+    "name": "Jonathan Kreiss-Tomkins",
+    "from": "2026-12-07"
+   }
+  },
+  "AZ": {
+   "name": "Arizona",
+   "capital": "Phoenix",
+   "notCapital": [
+    "Tucson",
+    "Flagstaff",
+    "Mesa"
+   ],
+   "governor": "Katie Hobbs"
+  },
+  "AR": {
+   "name": "Arkansas",
+   "capital": "Little Rock",
+   "notCapital": [
+    "Fayetteville",
+    "Fort Smith",
+    "Hot Springs"
+   ],
+   "governor": "Sarah Huckabee Sanders"
+  },
+  "CA": {
+   "name": "California",
+   "capital": "Sacramento",
+   "notCapital": [
+    "Los Angeles",
+    "San Francisco",
+    "San Diego"
+   ],
+   "governor": "Gavin Newsom",
+   "governorNext": {
+    "name": "Xavier Becerra",
+    "from": "2027-01-04"
+   }
+  },
+  "CO": {
+   "name": "Colorado",
+   "capital": "Denver",
+   "notCapital": [
+    "Colorado Springs",
+    "Boulder",
+    "Fort Collins"
+   ],
+   "governor": "Jared Polis",
+   "governorNext": {
+    "name": "Phil Weiser",
+    "from": "2027-01-12"
+   }
+  },
+  "CT": {
+   "name": "Connecticut",
+   "capital": "Hartford",
+   "notCapital": [
+    "New Haven",
+    "Bridgeport",
+    "Stamford"
+   ],
+   "governor": "Ned Lamont"
+  },
+  "DE": {
+   "name": "Delaware",
+   "capital": "Dover",
+   "notCapital": [
+    "Wilmington",
+    "Newark",
+    "Rehoboth Beach"
+   ],
+   "governor": "Matt Meyer"
+  },
+  "DC": {
+   "name": "District of Columbia"
+  },
+  "FL": {
+   "name": "Florida",
+   "capital": "Tallahassee",
+   "notCapital": [
+    "Miami",
+    "Orlando",
+    "Jacksonville"
+   ],
+   "governor": "Ron DeSantis",
+   "governorNext": {
+    "name": "Byron Donalds",
+    "from": "2027-01-05"
+   }
+  },
+  "GA": {
+   "name": "Georgia",
+   "capital": "Atlanta",
+   "notCapital": [
+    "Savannah",
+    "Augusta",
+    "Macon"
+   ],
+   "governor": "Brian Kemp",
+   "governorNext": {
+    "name": "Keisha Lance Bottoms",
+    "from": "2027-01-12"
+   }
+  },
+  "HI": {
+   "name": "Hawaii",
+   "capital": "Honolulu",
+   "notCapital": [
+    "Hilo",
+    "Kailua-Kona",
+    "Lahaina"
+   ],
+   "governor": "Josh Green"
+  },
+  "ID": {
+   "name": "Idaho",
+   "capital": "Boise",
+   "notCapital": [
+    "Idaho Falls",
+    "Coeur d’Alene",
+    "Pocatello"
+   ],
+   "governor": "Brad Little"
+  },
+  "IL": {
+   "name": "Illinois",
+   "capital": "Springfield",
+   "notCapital": [
+    "Chicago",
+    "Peoria",
+    "Rockford"
+   ],
+   "governor": "JB Pritzker"
+  },
+  "IN": {
+   "name": "Indiana",
+   "capital": "Indianapolis",
+   "notCapital": [
+    "Fort Wayne",
+    "South Bend",
+    "Evansville"
+   ],
+   "governor": "Mike Braun"
+  },
+  "IA": {
+   "name": "Iowa",
+   "capital": "Des Moines",
+   "notCapital": [
+    "Cedar Rapids",
+    "Davenport",
+    "Iowa City"
+   ],
+   "governor": "Kim Reynolds",
+   "governorNext": {
+    "name": "Rob Sand",
+    "from": "2027-01-12"
+   }
+  },
+  "KS": {
+   "name": "Kansas",
+   "capital": "Topeka",
+   "notCapital": [
+    "Wichita",
+    "Kansas City",
+    "Lawrence"
+   ],
+   "governor": "Laura Kelly",
+   "governorNext": {
+    "name": "Cindy Holscher",
+    "from": "2027-01-11"
+   }
+  },
+  "KY": {
+   "name": "Kentucky",
+   "capital": "Frankfort",
+   "notCapital": [
+    "Louisville",
+    "Lexington",
+    "Bowling Green"
+   ],
+   "governor": "Andy Beshear"
+  },
+  "LA": {
+   "name": "Louisiana",
+   "capital": "Baton Rouge",
+   "notCapital": [
+    "New Orleans",
+    "Shreveport",
+    "Lafayette"
+   ],
+   "governor": "Jeff Landry"
+  },
+  "ME": {
+   "name": "Maine",
+   "capital": "Augusta",
+   "notCapital": [
+    "Portland",
+    "Bangor",
+    "Lewiston"
+   ],
+   "governor": "Janet Mills",
+   "governorNext": {
+    "name": "Hannah Pingree",
+    "from": "2027-01-06"
+   }
+  },
+  "MD": {
+   "name": "Maryland",
+   "capital": "Annapolis",
+   "notCapital": [
+    "Baltimore",
+    "Frederick",
+    "Rockville"
+   ],
+   "governor": "Wes Moore"
+  },
+  "MA": {
+   "name": "Massachusetts",
+   "capital": "Boston",
+   "notCapital": [
+    "Worcester",
+    "Springfield",
+    "Cambridge"
+   ],
+   "governor": "Maura Healey"
+  },
+  "MI": {
+   "name": "Michigan",
+   "capital": "Lansing",
+   "notCapital": [
+    "Detroit",
+    "Grand Rapids",
+    "Ann Arbor"
+   ],
+   "governor": "Gretchen Whitmer",
+   "governorNext": {
+    "name": "Jocelyn Benson",
+    "from": "2027-01-01"
+   }
+  },
+  "MN": {
+   "name": "Minnesota",
+   "capital": "St. Paul",
+   "notCapital": [
+    "Minneapolis",
+    "Duluth",
+    "Rochester"
+   ],
+   "governor": "Tim Walz",
+   "governorNext": {
+    "name": "Amy Klobuchar",
+    "from": "2027-01-04"
+   }
+  },
+  "MS": {
+   "name": "Mississippi",
+   "capital": "Jackson",
+   "notCapital": [
+    "Gulfport",
+    "Biloxi",
+    "Tupelo"
+   ],
+   "governor": "Tate Reeves"
+  },
+  "MO": {
+   "name": "Missouri",
+   "capital": "Jefferson City",
+   "notCapital": [
+    "St. Louis",
+    "Kansas City",
+    "Springfield"
+   ],
+   "governor": "Mike Kehoe"
+  },
+  "MT": {
+   "name": "Montana",
+   "capital": "Helena",
+   "notCapital": [
+    "Billings",
+    "Missoula",
+    "Bozeman"
+   ],
+   "governor": "Greg Gianforte"
+  },
+  "NE": {
+   "name": "Nebraska",
+   "capital": "Lincoln",
+   "notCapital": [
+    "Omaha",
+    "Grand Island",
+    "Kearney"
+   ],
+   "governor": "Jim Pillen"
+  },
+  "NV": {
+   "name": "Nevada",
+   "capital": "Carson City",
+   "notCapital": [
+    "Las Vegas",
+    "Reno",
+    "Henderson"
+   ],
+   "governor": "Joe Lombardo",
+   "governorNext": {
+    "name": "Aaron Ford",
+    "from": "2027-01-04"
+   }
+  },
+  "NH": {
+   "name": "New Hampshire",
+   "capital": "Concord",
+   "notCapital": [
+    "Manchester",
+    "Nashua",
+    "Portsmouth"
+   ],
+   "governor": "Kelly Ayotte"
+  },
+  "NJ": {
+   "name": "New Jersey",
+   "capital": "Trenton",
+   "notCapital": [
+    "Newark",
+    "Jersey City",
+    "Atlantic City"
+   ],
+   "governor": "Mikie Sherrill"
+  },
+  "NM": {
+   "name": "New Mexico",
+   "capital": "Santa Fe",
+   "notCapital": [
+    "Albuquerque",
+    "Las Cruces",
+    "Roswell"
+   ],
+   "governor": "Michelle Lujan Grisham",
+   "governorNext": {
+    "name": "Deb Haaland",
+    "from": "2027-01-01"
+   }
+  },
+  "NY": {
+   "name": "New York",
+   "capital": "Albany",
+   "notCapital": [
+    "New York City",
+    "Buffalo",
+    "Syracuse"
+   ],
+   "governor": "Kathy Hochul"
+  },
+  "NC": {
+   "name": "North Carolina",
+   "capital": "Raleigh",
+   "notCapital": [
+    "Charlotte",
+    "Greensboro",
+    "Asheville"
+   ],
+   "governor": "Josh Stein"
+  },
+  "ND": {
+   "name": "North Dakota",
+   "capital": "Bismarck",
+   "notCapital": [
+    "Fargo",
+    "Grand Forks",
+    "Minot"
+   ],
+   "governor": "Kelly Armstrong"
+  },
+  "OH": {
+   "name": "Ohio",
+   "capital": "Columbus",
+   "notCapital": [
+    "Cleveland",
+    "Cincinnati",
+    "Toledo"
+   ],
+   "governor": "Mike DeWine",
+   "governorNext": {
+    "name": "Amy Acton",
+    "from": "2027-01-11"
+   }
+  },
+  "OK": {
+   "name": "Oklahoma",
+   "capital": "Oklahoma City",
+   "notCapital": [
+    "Tulsa",
+    "Norman",
+    "Lawton"
+   ],
+   "governor": "Kevin Stitt",
+   "governorNext": {
+    "name": "Mike Mazzei",
+    "from": "2027-01-11"
+   }
+  },
+  "OR": {
+   "name": "Oregon",
+   "capital": "Salem",
+   "notCapital": [
+    "Portland",
+    "Eugene",
+    "Bend"
+   ],
+   "governor": "Tina Kotek"
+  },
+  "PA": {
+   "name": "Pennsylvania",
+   "capital": "Harrisburg",
+   "notCapital": [
+    "Philadelphia",
+    "Pittsburgh",
+    "Allentown"
+   ],
+   "governor": "Josh Shapiro"
+  },
+  "RI": {
+   "name": "Rhode Island",
+   "capital": "Providence",
+   "notCapital": [
+    "Newport",
+    "Warwick",
+    "Cranston"
+   ],
+   "governor": "Dan McKee",
+   "governorNext": {
+    "name": "Helena Foulkes",
+    "from": "2027-01-05"
+   }
+  },
+  "SC": {
+   "name": "South Carolina",
+   "capital": "Columbia",
+   "notCapital": [
+    "Charleston",
+    "Greenville",
+    "Myrtle Beach"
+   ],
+   "governor": "Henry McMaster",
+   "governorNext": {
+    "name": "Alan Wilson",
+    "from": "2027-01-13"
+   }
+  },
+  "SD": {
+   "name": "South Dakota",
+   "capital": "Pierre",
+   "notCapital": [
+    "Sioux Falls",
+    "Rapid City",
+    "Aberdeen"
+   ],
+   "governor": "Larry Rhoden"
+  },
+  "TN": {
+   "name": "Tennessee",
+   "capital": "Nashville",
+   "notCapital": [
+    "Memphis",
+    "Knoxville",
+    "Chattanooga"
+   ],
+   "governor": "Bill Lee",
+   "governorNext": {
+    "name": "Marsha Blackburn",
+    "from": "2027-01-16"
+   }
+  },
+  "TX": {
+   "name": "Texas",
+   "capital": "Austin",
+   "notCapital": [
+    "Houston",
+    "Dallas",
+    "San Antonio"
+   ],
+   "governor": "Greg Abbott",
+   "governorNext": {
+    "name": "Gina Hinojosa",
+    "from": "2027-01-19"
+   }
+  },
+  "UT": {
+   "name": "Utah",
+   "capital": "Salt Lake City",
+   "notCapital": [
+    "Provo",
+    "Ogden",
+    "St. George"
+   ],
+   "governor": "Spencer Cox"
+  },
+  "VT": {
+   "name": "Vermont",
+   "capital": "Montpelier",
+   "notCapital": [
+    "Burlington",
+    "Rutland",
+    "Brattleboro"
+   ],
+   "governor": "Phil Scott"
+  },
+  "VA": {
+   "name": "Virginia",
+   "capital": "Richmond",
+   "notCapital": [
+    "Virginia Beach",
+    "Norfolk",
+    "Arlington"
+   ],
+   "governor": "Abigail Spanberger"
+  },
+  "WA": {
+   "name": "Washington",
+   "capital": "Olympia",
+   "notCapital": [
+    "Seattle",
+    "Spokane",
+    "Tacoma"
+   ],
+   "governor": "Bob Ferguson"
+  },
+  "WV": {
+   "name": "West Virginia",
+   "capital": "Charleston",
+   "notCapital": [
+    "Huntington",
+    "Morgantown",
+    "Wheeling"
+   ],
+   "governor": "Patrick Morrisey"
+  },
+  "WI": {
+   "name": "Wisconsin",
+   "capital": "Madison",
+   "notCapital": [
+    "Milwaukee",
+    "Green Bay",
+    "Kenosha"
+   ],
+   "governor": "Tony Evers",
+   "governorNext": {
+    "name": "David Crowley",
+    "from": "2027-01-04"
+   }
+  },
+  "WY": {
+   "name": "Wyoming",
+   "capital": "Cheyenne",
+   "notCapital": [
+    "Casper",
+    "Laramie",
+    "Jackson"
+   ],
+   "governor": "Mark Gordon",
+   "governorNext": {
+    "name": "Eric Barlow",
+    "from": "2027-01-04"
+   }
+  }
+ },
+ "senatorsChecked": "2026-12-02",
+ "senators": {
+  "AK": [
+   "Dan Sullivan",
+   "Lisa Murkowski"
+  ],
+  "AL": [
+   "Katie Boyd Britt",
+   "Tommy Tuberville"
+  ],
+  "AR": [
+   "John Boozman",
+   "Tom Cotton"
+  ],
+  "AZ": [
+   "Mark Kelly",
+   "Ruben Gallego"
+  ],
+  "CA": [
+   "Adam B. Schiff",
+   "Alex Padilla"
+  ],
+  "CO": [
+   "John W. Hickenlooper",
+   "Michael F. Bennet"
+  ],
+  "CT": [
+   "Christopher Murphy",
+   "Richard Blumenthal"
+  ],
+  "DE": [
+   "Christopher A. Coons",
+   "Lisa Blunt Rochester"
+  ],
+  "FL": [
+   "Ashley Moody",
+   "Rick Scott"
+  ],
+  "GA": [
+   "Jon Ossoff",
+   "Raphael G. Warnock"
+  ],
+  "HI": [
+   "Brian Schatz",
+   "Mazie K. Hirono"
+  ],
+  "IA": [
+   "Chuck Grassley",
+   "Joni Ernst"
+  ],
+  "ID": [
+   "James E. Risch",
+   "Mike Crapo"
+  ],
+  "IL": [
+   "Richard J. Durbin",
+   "Tammy Duckworth"
+  ],
+  "IN": [
+   "Jim Banks",
+   "Todd Young"
+  ],
+  "KS": [
+   "Jerry Moran",
+   "Roger Marshall"
+  ],
+  "KY": [
+   "Mitch McConnell",
+   "Rand Paul"
+  ],
+  "LA": [
+   "Bill Cassidy",
+   "John Kennedy"
+  ],
+  "MA": [
+   "Edward J. Markey",
+   "Elizabeth Warren"
+  ],
+  "MD": [
+   "Angela D. Alsobrooks",
+   "Chris Van Hollen"
+  ],
+  "ME": [
+   "Angus S. King, Jr.",
+   "Susan M. Collins"
+  ],
+  "MI": [
+   "Elissa Slotkin",
+   "Gary C. Peters"
+  ],
+  "MN": [
+   "Amy Klobuchar",
+   "Tina Smith"
+  ],
+  "MO": [
+   "Eric Schmitt",
+   "Josh Hawley"
+  ],
+  "MS": [
+   "Cindy Hyde-Smith",
+   "Roger F. Wicker"
+  ],
+  "MT": [
+   "Steve Daines",
+   "Tim Sheehy"
+  ],
+  "NC": [
+   "Ted Budd",
+   "Thom Tillis"
+  ],
+  "ND": [
+   "John Hoeven",
+   "Kevin Cramer"
+  ],
+  "NE": [
+   "Deb Fischer",
+   "Pete Ricketts"
+  ],
+  "NH": [
+   "Jeanne Shaheen",
+   "Margaret Wood Hassan"
+  ],
+  "NJ": [
+   "Andy Kim",
+   "Cory A. Booker"
+  ],
+  "NM": [
+   "Ben Ray Luján",
+   "Martin Heinrich"
+  ],
+  "NV": [
+   "Catherine Cortez Masto",
+   "Jacky Rosen"
+  ],
+  "NY": [
+   "Charles E. Schumer",
+   "Kirsten E. Gillibrand"
+  ],
+  "OH": [
+   "Bernie Moreno",
+   "Jon Husted"
+  ],
+  "OK": [
+   "James Lankford",
+   "Kevin Hern"
+  ],
+  "OR": [
+   "Jeff Merkley",
+   "Ron Wyden"
+  ],
+  "PA": [
+   "David McCormick",
+   "John Fetterman"
+  ],
+  "RI": [
+   "Jack Reed",
+   "Sheldon Whitehouse"
+  ],
+  "SC": [
+   "Darline Graham",
+   "Tim Scott"
+  ],
+  "SD": [
+   "John Thune",
+   "Mike Rounds"
+  ],
+  "TN": [
+   "Bill Hagerty",
+   "Marsha Blackburn"
+  ],
+  "TX": [
+   "John Cornyn",
+   "Ted Cruz"
+  ],
+  "UT": [
+   "John R. Curtis",
+   "Mike Lee"
+  ],
+  "VA": [
+   "Mark R. Warner",
+   "Tim Kaine"
+  ],
+  "VT": [
+   "Bernard Sanders",
+   "Peter Welch"
+  ],
+  "WA": [
+   "Maria Cantwell",
+   "Patty Murray"
+  ],
+  "WI": [
+   "Ron Johnson",
+   "Tammy Baldwin"
+  ],
+  "WV": [
+   "James C. Justice",
+   "Shelley Moore Capito"
+  ],
+  "WY": [
+   "Cynthia M. Lummis",
+   "John Barrasso"
+  ]
+ }
+}
