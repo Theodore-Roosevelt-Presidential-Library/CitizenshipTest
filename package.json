@@ -3,7 +3,7 @@
   "private": true,
   "description": "Tests for the Citizenship Test. The site itself has no build step and no dependencies.",
   "scripts": {
-    "test": "node tests/data.test.mjs",
+    "test": "node tests/data.test.mjs && python3 tests/officials.test.py",
     "test:rules": "firebase emulators:exec --project demo-civics \"node tests/rules.test.mjs\""
   },
   "devDependencies": {

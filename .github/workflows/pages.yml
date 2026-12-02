@@ -9,8 +9,8 @@ on:
       - "tests/**"
       - "README.md"
   workflow_dispatch:
-  # Called by the senators workflow after it commits new data. A push made with GITHUB_TOKEN
-  # does not trigger other workflows, so without this a new senator would never reach the site.
+  # Called by the officials workflow after it commits new data. A push made with GITHUB_TOKEN
+  # does not trigger other workflows, so without this an updated name would never reach the site.
   workflow_call:
 
 permissions:

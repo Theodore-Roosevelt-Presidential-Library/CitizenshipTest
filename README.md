@@ -19,19 +19,19 @@ The iframe resizes itself and scrolls the host page as the person moves through 
 
 ## After an election (and other things that go out of date)
 
-Seven answers on the test are names of people in office. They live in **`data/officials.json`**, not in the code. Change the name there, commit, and the site redeploys. USCIS posts its own list of changed answers at https://www.uscis.gov/citizenship/testupdates; check it against this file whenever something below happens.
+Seven answers on the test are names of people in office. They live in **`data/officials.json`**, not in the code. The **Refresh officials** workflow checks them every Monday (see "What updates itself" below). To change one by hand, edit the name there and commit; the site redeploys. USCIS posts its own list of changed answers at https://www.uscis.gov/citizenship/testupdates; check it against this file whenever something below happens.
 
 | # | Question | Where | When it changes |
 |---|---|---|---|
-| 30 | Speaker of the House | `national.speaker` | **Next: January 3, 2027**, when the new House elects a Speaker. Also any time a Speaker resigns or is removed. |
-| 38 | President | `national.president` | January 20 after a presidential election (next: 2029), or on a death or resignation. |
-| 39 | Vice President | `national.vicePresident` | Same as the President, plus any mid-term vacancy. |
-| 57 | Chief Justice | `national.chiefJustice` | Only on a retirement or death. No schedule. |
-| 61 | Governor of your state | `states.XX.governor` | See the list below. Most states inaugurate in January after a November election. |
-| 23 | Your state's U.S. senators | `senators` | **Automatic.** See "Senators" below. |
+| 30 | Speaker of the House | `national.speaker` | **Automatic.** Next change: January 3, 2027, when the new House elects a Speaker. |
+| 38 | President | `national.president` | **Automatic.** January 20 after a presidential election (next: 2029), or on a death or resignation. |
+| 39 | Vice President | `national.vicePresident` | **Automatic.** Same as the President, plus any mid-term vacancy. |
+| 57 | Chief Justice | `national.chiefJustice` | By hand; the weekly check opens an issue if it looks out of date. Only on a retirement or death. |
+| 61 | Governor of your state | `states.XX.governor` | By hand or pre-scheduled; the weekly check opens an issue when the NGA roster disagrees. See the list below. |
+| 23 | Your state's U.S. senators | `senators` | **Automatic.** |
 | 62 | Capital of your state | `states.XX.capital` | Does not change. |
 
-When you change a name in `national`, update all three fields:
+When you change a name in `national` by hand, update all three fields:
 
 - `name`: shown as the right answer.
 - `accepted`: the forms USCIS accepts (for the record; not shown).
@@ -39,9 +39,22 @@ When you change a name in `national`, update all three fields:
 
 Then set `checked` at the top of the file to today's date and run `node tests/data.test.mjs`.
 
+### What updates itself
+
+`scripts/update_officials.py` runs in the **Refresh officials** workflow every Monday, and on demand from the Actions tab.
+
+- **Changed automatically** (source: the public-domain [congress-legislators](https://github.com/unitedstates/congress-legislators) data): U.S. senators, the Speaker, the President and the Vice President. The file is committed and the site redeploys.
+- **Reported, never changed:** governors (compared with the National Governors Association roster) and the Chief Justice (compared with Wikidata). Neither source is official enough to change an answer without a person looking.
+- **The issue.** Anything for a person to look at goes into one GitHub issue titled "Officials check: review needed": a governor or Chief Justice mismatch, a reminder to tidy a `governorNext` entry once NGA agrees, every automatic change to a national name (so someone confirms it against USCIS), and any source that could not be read. The issue is updated each week and closes itself when nothing is left.
+- **Wrong choices repair themselves.** When a name changes, the person who left is added to that question's wrong choices, and nobody who now holds an office stays in its wrong list.
+- **Name form.** An automatic name is plain "First Last". USCIS sometimes lists a different form ("Donald J. Trump", "JD Vance"); adjust `name` and `accepted` to match its page.
+- **The script refuses bad data.** It will not write senators if a state has none or more than two, and it will not guess when no Speaker or Vice President is listed.
+
+Not automated: **USCIS itself.** uscis.gov refuses automated requests, so nothing here watches the test-updates page or the question PDF for a reworded question or a new version of the test. Check https://www.uscis.gov/citizenship/testupdates by hand after each change above, and a couple of times a year.
+
 ### Speaker: January 3, 2027
 
-Mike Johnson is Speaker through the end of the 119th Congress. The new House votes on January 3, 2027. House Democrats, who won the majority in November 2026, have nominated Hakeem Jeffries. The file is **not** pre-set for this, because a Speaker vote can take more than one ballot or more than one day. Change it the day the vote is final.
+Mike Johnson is Speaker through the end of the 119th Congress. The new House votes on January 3, 2027. House Democrats, who won the majority in November 2026, have nominated Hakeem Jeffries. The change is automatic, but the data is kept by volunteers and can lag the vote by a day or more. To pick it up sooner, run **Refresh officials** by hand from the Actions tab, or edit the file.
 
 ### Governors taking office after the November 2026 elections
 
@@ -81,9 +94,9 @@ To schedule a future change yourself, add this to the state and it takes over on
 
 Coming up: Kentucky, Louisiana and Mississippi elect governors in November 2027. Eleven states, North Dakota among them, elect governors in November 2028. A governor can also leave mid-term, so a lieutenant governor may step up with no election at all.
 
-### Senators
+### Senators after January 3, 2027
 
-`scripts/update_senators.py` pulls current senators from the public-domain [congress-legislators](https://github.com/unitedstates/congress-legislators) data. The **Refresh senators** workflow runs it every Monday and commits `data/officials.json` if a name changed, then redeploys. After January 3, 2027, when the senators elected in November 2026 are sworn in (and when Senators Klobuchar, Blackburn and Tuberville leave for governorships), run the workflow by hand from the Actions tab rather than waiting for Monday. The script refuses to write if the data looks wrong (a state with no senators, more than two, or fewer than 90 in all).
+The senators elected in November 2026 are sworn in on January 3, 2027, and Senators Klobuchar, Blackburn and Tuberville leave for governorships that month. Run **Refresh officials** by hand that week rather than waiting for Monday.
 
 ### Other answers that can change
 
@@ -145,9 +158,9 @@ Done on December 2, 2026:
 
 Still to do:
 
-2. **Workflows**: the two GitHub Actions files are in `setup/workflows/` because they could not be written into `.github/` remotely. Move them before the first push:
+2. **Workflows**: `setup/workflows/` holds the current `officials.yml` and `pages.yml`, because `.github/` cannot be written remotely. Put them in place and remove the old senators workflow:
    ```bash
-   mkdir -p .github/workflows && git mv -k setup/workflows/*.yml .github/workflows/ 2>/dev/null || mv setup/workflows/*.yml .github/workflows/ && rmdir setup/workflows setup
+   mv setup/workflows/*.yml .github/workflows/ && git rm -q .github/workflows/senators.yml && rmdir setup/workflows setup
    ```
 3. **Pages**: Settings → Pages → Source: GitHub Actions. Custom domain `citizenshiptest.labs.trlibrary.com` (CNAME record to `theodore-roosevelt-presidential-library.github.io`).
 
@@ -157,6 +170,7 @@ To publish changed rules later: paste `firebase/firestore.rules` into Firebase c
 
 ```bash
 node tests/data.test.mjs     # question bank and officials file (also runs on every deploy)
+python3 tests/officials.test.py   # the weekly update script, offline
 npm install && npm run test:rules   # security rules, against the Firebase emulators (needs Java)
 ```
 
@@ -172,6 +186,6 @@ Use `?preview=1` locally so test runs are not saved to the live tracker. (The ke
 
 - Questions and accepted answers: U.S. Citizenship and Immigration Services, *128 Civics Questions and Answers (2025 version)*, M-1778 (09/25). Public domain.
 - Senators: [unitedstates/congress-legislators](https://github.com/unitedstates/congress-legislators) (public domain).
-- Governors: National Governors Association roster; 2026 results as called by the Associated Press.
+- Governors: National Governors Association roster; 2026 results as called by the Associated Press. Chief Justice check: Wikidata (CC0).
 - State shapes: us-atlas (ISC), pre-drawn into `assets/data/us-map.json`.
 - Fonts are served from trlibrary.com (Dharma Gothic E, Clearface, Frutiger).

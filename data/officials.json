@@ -1,5 +1,5 @@
 {
- "_about": "Names the test asks for. Kept by hand except senators (scripts/update_senators.py, weekly). See README, 'After an election'. A 'next' entry with a 'from' date (YYYY-MM-DD) takes over by itself on that date.",
+ "_about": "Names the test asks for. The weekly 'Refresh officials' Action (scripts/update_officials.py) updates senators, the Speaker, the President and the Vice President, and opens an issue when governors or the Chief Justice look out of date. See README, 'After an election'. A 'governorNext' entry with a 'from' date (YYYY-MM-DD) takes over by itself on that date.",
  "checked": "2026-12-02",
  "national": {
   "president": {
