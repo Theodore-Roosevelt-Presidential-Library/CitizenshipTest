@@ -30,20 +30,14 @@
   var BUILD = "__BUILD__";
 
   var root = document.getElementById("civics");
-  var bank = null, officials = null, tally = null, tallyIsSample = false;
+  var bank = null, officials = null, usmap = null, tally = null, tallyIsSample = false;
   var S = load();   // saved state for this browser
 
-  // Tile map: column, row for each state on a 12 x 8 grid.
-  var TILES = {
-    AK:[0,0], ME:[11,0], VT:[10,1], NH:[11,1],
-    WA:[1,2], ID:[2,2], MT:[3,2], ND:[4,2], MN:[5,2], IL:[6,2], WI:[7,2], MI:[8,2], NY:[9,2], RI:[10,2], MA:[11,2],
-    OR:[1,3], NV:[2,3], WY:[3,3], SD:[4,3], IA:[5,3], IN:[6,3], OH:[7,3], PA:[8,3], NJ:[9,3], CT:[10,3],
-    CA:[1,4], UT:[2,4], CO:[3,4], NE:[4,4], MO:[5,4], KY:[6,4], WV:[7,4], VA:[8,4], MD:[9,4], DE:[10,4],
-    AZ:[2,5], NM:[3,5], KS:[4,5], AR:[5,5], TN:[6,5], NC:[7,5], SC:[8,5], DC:[9,5],
-    OK:[4,6], LA:[5,6], MS:[6,6], AL:[7,6], GA:[8,6],
-    HI:[0,7], TX:[4,7], FL:[9,7]
-  };
-  // Score bands for the map. One hue, darker to brighter as the average rises.
+  // Map labels. Small states get a chip in the Atlantic instead of a label on the shape;
+  // a few awkward shapes get their label nudged off the true center.
+  var CHIPS = ["VT", "NH", "MA", "RI", "CT", "NJ", "DE", "MD", "DC"];
+  var NUDGE = { FL: [790, 528], MI: [690, 205], LA: [563, 472], ID: [203, 190], HI: [352, 578], CA: [72, 330], KY: [712, 318], WV: [762, 292], OK: [478, 392], MN: [522, 150], VA: [812, 300], NY: [833, 170], TN: [680, 362] };
+  // Score bands for the map. One hue, light to dark as the average rises.
   var BANDS = [
     { min: 80, label: "80% and up", cls: "b4" },
     { min: 70, label: "70–79%", cls: "b3" },
@@ -190,7 +184,6 @@
       '<form id="start" novalidate><label for="st">Which state are you representing?</label>' +
       '<div class="row"><select id="st" required>' + opts + '</select><button class="btn" type="submit">Start the test</button></div>' +
       '<p class="err" id="err" role="alert" hidden>Choose a state to start.</p></form>' +
-      '<p class="fine">No name or email is asked for. Only your state and score are saved, so your state’s average can be shown. A cookie remembers that this browser has taken the test.</p>' +
       '<p class="fine"><a href="#" id="peek">See how the states are doing</a></p>' +
       "</section>" + footer(), { noScroll: true });
     $("#start").addEventListener("submit", function (e) {
@@ -385,12 +378,21 @@
         ? "<b>" + esc(my.name) + "</b> averages <b>" + my.avg + "%</b> across " + my.n.toLocaleString() + " " + (my.n === 1 ? "person" : "people") + ", " + (myRank ? "No. " + myRank + " of " + ranked.length + " on the board" : "") + ". You scored " + mineP + "%."
         : "<b>" + esc(my.name) + "</b> needs " + (MIN - my.n) + " more " + (MIN - my.n === 1 ? "person" : "people") + " before its average shows. Send the test to someone there.";
     }
-    var tiles = codes.map(function (c) {
-      var r = rows.filter(function (x) { return x.code === c; })[0], pos = TILES[c]; if (!pos) return "";
-      var b = r.avg === null ? null : band(r.avg);
+    var shapes = "", labels = "", chips = "";
+    codes.forEach(function (c) {
+      var r = rows.filter(function (x) { return x.code === c; })[0], g = usmap.states[c]; if (!g) return;
+      var b = r.avg === null ? null : band(r.avg), cls = (b ? b.cls : "b0") + (my && c === my.code ? " me" : "");
       var tip = r.name + ": " + (r.avg === null ? (r.n ? r.n + " so far, " : "") + "needs " + (MIN - r.n) + " more" : r.avg + "% average, " + r.n.toLocaleString() + (r.n === 1 ? " person" : " people"));
-      return '<button type="button" class="tile ' + (b ? b.cls : "b0") + (my && c === my.code ? " me" : "") + '" style="grid-column:' + (pos[0] + 1) + ";grid-row:" + (pos[1] + 1) + '" data-tip="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + c + "</button>";
-    }).join("");
+      var attrs = ' data-st="' + c + '" data-tip="' + esc(tip) + '"';
+      var k = CHIPS.indexOf(c);
+      shapes += '<path class="st ' + cls + '" d="' + g.d + '"' + attrs + (k < 0 ? ' tabindex="0" role="button" aria-label="' + esc(tip) + '"' : ' aria-hidden="true"') + "></path>";
+      if (k < 0) { var pt = NUDGE[c] || g.c; labels += '<text class="lb ' + cls + '" x="' + pt[0] + '" y="' + (pt[1] + 4) + '">' + c + "</text>"; }
+      else {
+        var y = 196 + k * 25;
+        chips += '<g class="chip ' + cls + '"' + attrs + ' tabindex="0" role="button" aria-label="' + esc(tip) + '"><line x1="' + g.c[0] + '" y1="' + g.c[1] + '" x2="928" y2="' + (y + 10) + '"></line><rect x="928" y="' + y + '" width="42" height="20" rx="3"></rect><text x="949" y="' + (y + 14) + '">' + c + "</text></g>";
+      }
+    });
+    var tiles = '<svg viewBox="' + usmap.viewBox + '" role="group" aria-label="Average score by state">' + shapes + labels + chips + "</svg>";
     var legend = BANDS.slice().reverse().map(function (b) { return '<span><i class="' + b.cls + '"></i>' + b.label + "</span>"; }).join("") + '<span><i class="b0"></i>Fewer than ' + MIN + " results</span>";
     var list = ranked.map(function (r, i) {
       return '<li class="' + (my && r.code === my.code ? "me" : "") + (i >= 10 && !(my && r.code === my.code) ? " more" : "") + '"><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + (my && r.code === my.code ? ' <em>Your state</em>' : "") +
@@ -402,7 +404,7 @@
     el.innerHTML = '<h2 class="dh">State tracker' + (tallyIsSample ? ' <span class="badge">Sample data</span>' : "") + "</h2>" +
       (headline ? '<p class="mine">' + headline + "</p>" : "") +
       '<p class="nat">' + (totN ? "National average: <b>" + pct(totC, totN) + "%</b> across " + totN.toLocaleString() + " " + (totN === 1 ? "person" : "people") + ". Passing is " + Math.round((PASS / TOTAL) * 100) + "%." : "No results yet. Be the first on the board.") + "</p>" +
-      '<div class="map" role="group" aria-label="Average score by state">' + tiles + '</div><p class="tip" id="tip" aria-live="polite">Tap a state to see its average.</p>' +
+      '<div class="map">' + tiles + '</div><p class="tip" id="tip" aria-live="polite">Tap a state to see its average.</p>' +
       '<p class="legend" aria-hidden="true">' + legend + "</p>" +
       (ranked.length ? '<div class="lhead"><span>#</span><span>State</span><span></span><span>Avg.</span><span>People</span></div><ol class="rank" id="rank">' + list + "</ol>" + moreBtn : "") + wait;
     if ($("#all", el)) $("#all", el).addEventListener("click", function () {
@@ -410,9 +412,14 @@
       this.textContent = open ? "Show the top 10" : "Show all " + ranked.length + " states";
       this.setAttribute("aria-expanded", open ? "true" : "false"); reportHeight();
     });
-    Array.prototype.forEach.call(el.querySelectorAll(".tile"), function (b) {
-      function tip() { $("#tip", el).textContent = b.getAttribute("data-tip"); }
+    Array.prototype.forEach.call(el.querySelectorAll("[data-tip]"), function (b) {
+      function tip() {
+        $("#tip", el).textContent = b.getAttribute("data-tip");
+        Array.prototype.forEach.call(el.querySelectorAll(".hot"), function (x) { x.classList.remove("hot"); });
+        Array.prototype.forEach.call(el.querySelectorAll('[data-st="' + b.getAttribute("data-st") + '"]'), function (x) { x.classList.add("hot"); });
+      }
       b.addEventListener("click", tip); b.addEventListener("mouseenter", tip); b.addEventListener("focus", tip);
+      b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tip(); } });
     });
     reportHeight();
   }
@@ -458,9 +465,10 @@
     document.body.classList.toggle("is-embed", EMBED);
     Promise.all([
       fetch("data/questions.json?v=" + BUILD).then(function (r) { return r.json(); }),
-      fetch("data/officials.json?v=" + BUILD).then(function (r) { return r.json(); })
+      fetch("data/officials.json?v=" + BUILD).then(function (r) { return r.json(); }),
+      fetch("assets/data/us-map.json?v=" + BUILD).then(function (r) { return r.json(); })
     ]).then(function (d) {
-      bank = d[0]; officials = d[1];
+      bank = d[0]; officials = d[1]; usmap = d[2];
       if (S.official && S.official.done && !S.official.saved) submit(S.official);
       if (VIEW === "results") trackerOnly(); else intro();
     }).catch(function () {

@@ -109,15 +109,24 @@ select{flex:1 1 240px;min-height:50px;padding:0 14px;border-radius:3px;border:2p
 .mine b{color:var(--ink)}
 .nat{margin:10px 0 22px;color:var(--soft)}
 .nat b{color:var(--ink)}
-.map{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;max-width:640px}
-.tile{aspect-ratio:1;min-width:0;padding:0;border-radius:3px;border:1px solid var(--line);background:transparent;color:var(--soft);font:700 clamp(9px,1.7vw,13px)/1 var(--sans);display:grid;place-items:center}
-.tile.b1,.legend .b1{background:#dbe3ee;color:var(--night-sky)}
-.tile.b2,.legend .b2{background:#a9bbd3;color:var(--night-sky)}
-.tile.b3,.legend .b3{background:#4f6f99;color:#fff}
-.tile.b4,.legend .b4{background:var(--night-sky);color:#fff}
-.tile.b1,.tile.b2,.tile.b3,.tile.b4{border-color:transparent}
-.tile.me{outline:3px solid var(--deep-orange);outline-offset:1px;z-index:1}
-.tile:hover{filter:brightness(.92)}
+.map{max-width:760px}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.map .st{stroke:#fff;stroke-width:1;stroke-linejoin:round;cursor:pointer;outline:none}
+.map .b0{fill:#f1efe8}
+.map .b1,.legend .b1{fill:#dbe3ee;background:#dbe3ee}
+.map .b2,.legend .b2{fill:#a9bbd3;background:#a9bbd3}
+.map .b3,.legend .b3{fill:#4f6f99;background:#4f6f99}
+.map .b4,.legend .b4{fill:var(--night-sky);background:var(--night-sky)}
+.legend .b0{background:#f1efe8}
+.map .st.b0{stroke:#cfccc0}
+.map .lb,.map .chip text{font:700 11px/1 var(--sans);text-anchor:middle;pointer-events:none;fill:var(--night-sky)}
+.map .lb.b3,.map .lb.b4,.map .chip.b3 text,.map .chip.b4 text{fill:#fff}
+.map .lb.b0,.map .chip.b0 text{fill:#6b6f72}
+.map .chip{cursor:pointer;outline:none}
+.map .chip rect{stroke:#cfccc0;stroke-width:1}
+.map .chip line{stroke:#9aa0a6;stroke-width:.75}
+.map .st.me,.map .chip.me rect{stroke:var(--deep-orange);stroke-width:3;paint-order:fill}
+.map .st.hot,.map .chip.hot rect,.map .st:focus-visible,.map .chip:focus-visible rect{stroke:var(--dark-gray);stroke-width:2.5}
 .tip{min-height:1.5em;margin:12px 0 4px;font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin:0 0 26px}
 .legend span{display:inline-flex;align-items:center;gap:6px}

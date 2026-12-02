@@ -173,4 +173,5 @@ Use `?preview=1` locally so test runs are not saved to the live tracker. (The ke
 - Questions and accepted answers: U.S. Citizenship and Immigration Services, *128 Civics Questions and Answers (2025 version)*, M-1778 (09/25). Public domain.
 - Senators: [unitedstates/congress-legislators](https://github.com/unitedstates/congress-legislators) (public domain).
 - Governors: National Governors Association roster; 2026 results as called by the Associated Press.
+- State shapes: us-atlas (ISC), pre-drawn into `assets/data/us-map.json`.
 - Fonts are served from trlibrary.com (Dharma Gothic E, Clearface, Frutiger).
