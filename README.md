@@ -141,18 +141,15 @@ Done on December 2, 2026:
    - Firestore database `(default)`, location nam5 (United States), production mode, with `firebase/firestore.rules` published.
    - Authentication with the **Anonymous** provider on, and auto clean-up of anonymous accounts after 30 days.
    - Web app "Citizenship Test (web)". Its `projectId` and `apiKey` are in `assets/js/config.js`.
+   - Browser key restricted in Google Cloud Console (APIs & Services → Credentials → "Browser key (auto created by Firebase)"): websites `https://citizenshiptest.labs.trlibrary.com/*` only, and the **Identity Toolkit API** and **Cloud Firestore API** only. A Firebase web key is public by design (the rules are what protect the data), so this limits where it works rather than hiding it. Firebase also created a `firebase-adminsdk` service account; no key file has been made for it, and none is needed.
 
 Still to do:
 
-2. **Restrict the browser key.** A Firebase web key is public by design (the rules are what protect the data), but it should only work from this site and only for the two services the page calls. In Google Cloud Console → APIs & Services → Credentials → "Browser key (auto created by Firebase)":
-   - Application restrictions → Websites → add `https://citizenshiptest.labs.trlibrary.com/*`
-   - API restrictions → Restrict key → **Identity Toolkit API** and **Cloud Firestore API** only.
-   There are no service-account keys or other secrets in this project, and none are needed.
-3. **Workflows**: the two GitHub Actions files are in `setup/workflows/` because they could not be written into `.github/` remotely. Move them before the first push:
+2. **Workflows**: the two GitHub Actions files are in `setup/workflows/` because they could not be written into `.github/` remotely. Move them before the first push:
    ```bash
    mkdir -p .github/workflows && git mv -k setup/workflows/*.yml .github/workflows/ 2>/dev/null || mv setup/workflows/*.yml .github/workflows/ && rmdir setup/workflows setup
    ```
-4. **Pages**: Settings → Pages → Source: GitHub Actions. Custom domain `citizenshiptest.labs.trlibrary.com` (CNAME record to `theodore-roosevelt-presidential-library.github.io`).
+3. **Pages**: Settings → Pages → Source: GitHub Actions. Custom domain `citizenshiptest.labs.trlibrary.com` (CNAME record to `theodore-roosevelt-presidential-library.github.io`).
 
 To publish changed rules later: paste `firebase/firestore.rules` into Firebase console → Firestore → Rules → Publish, after running the rules tests.
 
@@ -169,7 +166,7 @@ Run it locally:
 python3 -m http.server 8000   # then open http://localhost:8000/?preview=1
 ```
 
-Use `?preview=1` locally so test runs are not saved to the live tracker. (Once the key is restricted to the live site, local runs cannot save anyway.)
+Use `?preview=1` locally so test runs are not saved to the live tracker. (The key only works from the live site, so local runs cannot save anyway.)
 
 ## Credits
 
